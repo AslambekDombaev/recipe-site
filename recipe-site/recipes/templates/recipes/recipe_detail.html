@@ -1,0 +1,15 @@
+{% extends 'recipes/base.html' %}
+
+{% block content %}
+<h1>{{ recipe.title }}</h1>
+<p>Автор: {{ recipe.author.username }}</p>
+<p>Время приготовления: {{ recipe.cooking_time }} минут</p>
+
+<h3>Ингредиенты</h3>
+<pre>{{ recipe.ingredients }}</pre>
+
+<h3>Шаги приготовления</h3>
+<pre>{{ recipe.cooking_steps }}</pre>
+
+<a href="{% url 'index' %}" class="btn btn-secondary">Назад</a>
+{% endblock %}

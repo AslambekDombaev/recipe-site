@@ -1,0 +1,23 @@
+{% extends 'recipes/base.html' %}
+
+{% block content %}
+<h1>Случайные рецепты</h1>
+
+{% if random_recipes %}
+    <div class="row">
+        {% for recipe in random_recipes %}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ recipe.title }}</h5>
+                    <p class="card-text">{{ recipe.description|truncatewords:20 }}</p>
+                    <a href="{% url 'recipe_detail' recipe.pk %}" class="btn btn-success">Читать рецепт</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>Пока нет рецептов. <a href="{% url 'add_recipe' %}">Добавьте первый!</a></p>
+{% endif %}
+{% endblock %}
